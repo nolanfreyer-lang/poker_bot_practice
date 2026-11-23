@@ -16,6 +16,7 @@
     python3 chipzen_profiles.py --package --bot v18  # ... and chipzen_deep_thought_v18
     python3 chipzen_profiles.py --package --bot v19  # ... and chipzen_deep_thought_v19
     python3 chipzen_profiles.py --package --bot v20  # ... and chipzen_deep_thought_v20
+    python3 chipzen_profiles.py --package --bot v21  # ... and chipzen_deep_thought_v21
     python3 chipzen_profiles.py --package --bot gto  # ... and chipzen_deep_thought_gto (no profiles)
 
 --build and --package add one to the version in chipzen_deep_thought_v7/VERSION (or the
@@ -56,7 +57,8 @@ import urllib.request
 from pathlib import Path
 
 from deep_thought_v7 import DeepThoughtV7Bot
-from deep_thought_v14 import DeepThoughtV14Bot, tracker_counts    # profiles use the newest bot's trackers
+from deep_thought_v14 import tracker_counts
+from deep_thought_v21 import DeepThoughtV21Bot    # profiles use the newest bot's trackers
 from poker_core import parse_cards
 
 HERE = Path(__file__).resolve().parent
@@ -64,7 +66,7 @@ API = "https://chipzen.ai/api"
 CACHE = HERE / "chipzen_replays"
 OUT = HERE / "chipzen_profiles.json"
 MATCH_FILE = HERE / "chipzen_matches.txt"
-BOTS = {"v7": "DEEP_THOUGHT_V7", "v8": "DEEP_THOUGHT_V8", "v9": "DEEP_THOUGHT_V9", "v10": "DEEP_THOUGHT_V10", "v11": "DEEP_THOUGHT_V11", "v12": "DEEP_THOUGHT_V12", "v13": "DEEP_THOUGHT_V13", "v14": "DEEP_THOUGHT_V14", "v15": "DEEP_THOUGHT_V15", "v16": "DEEP_THOUGHT_V16", "v17": "DEEP_THOUGHT_V17", "v18": "DEEP_THOUGHT_V18", "v19": "DEEP_THOUGHT_V19", "v20": "DEEP_THOUGHT_V20", "gto": "DEEP_THOUGHT_GTO"}   # --bot -> build_chipzen name
+BOTS = {"v7": "DEEP_THOUGHT_V7", "v8": "DEEP_THOUGHT_V8", "v9": "DEEP_THOUGHT_V9", "v10": "DEEP_THOUGHT_V10", "v11": "DEEP_THOUGHT_V11", "v12": "DEEP_THOUGHT_V12", "v13": "DEEP_THOUGHT_V13", "v14": "DEEP_THOUGHT_V14", "v15": "DEEP_THOUGHT_V15", "v16": "DEEP_THOUGHT_V16", "v17": "DEEP_THOUGHT_V17", "v18": "DEEP_THOUGHT_V18", "v19": "DEEP_THOUGHT_V19", "v20": "DEEP_THOUGHT_V20", "v21": "DEEP_THOUGHT_V21", "gto": "DEEP_THOUGHT_GTO"}   # --bot -> build_chipzen name
 
 
 def package_dir(bot):
@@ -185,7 +187,7 @@ def profile_match(data, profiles):
     hands = [(h, *hand_history(h)) for h in data["hands"] if not h.get("variant")]
     used = 0
     for seat, name in names.items():
-        bot, n = DeepThoughtV14Bot(seed=0, overrides={"USE_ICM": False}), 0
+        bot, n = DeepThoughtV21Bot(seed=0, overrides={"USE_ICM": False}), 0
         bot.see_everything()        # replays show every hand: count bluffs that won too
         for h, history, dealt in hands:
             if len(dealt) != 2 or seat not in dealt:
